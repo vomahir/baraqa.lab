@@ -3,6 +3,19 @@ import { Button } from "@/components/Button";
 import { ProjectFrame } from "@/components/ProjectFrame";
 import { Reveal } from "@/components/Reveal";
 import { PROJECTS } from "@/lib/projects";
+import { EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WHATSAPP_NUMBER } from "@/lib/site";
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/apple-icon`,
+  description: SITE_DESCRIPTION,
+  email: EMAIL,
+  telephone: WHATSAPP_NUMBER,
+  areaServed: ["AE", "GB", "US"],
+};
 
 const WHAT_WE_DO = [
   {
@@ -27,9 +40,15 @@ const offsets = ["lg:mt-0", "lg:mt-20", "lg:mt-8"];
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Hero */}
       <section className="mx-auto max-w-5xl px-6 pb-20 pt-36 sm:pt-44">
-        <p className="mb-6 text-sm opacity-60">
+        <p className="mb-6 text-sm opacity-75">
           Web design and development studio · Bangladesh
         </p>
         <h1 className="text-[clamp(2.6rem,9vw,6.75rem)] font-medium leading-[0.98] tracking-tight">
@@ -52,7 +71,7 @@ export default function Home() {
       {/* What we do */}
       <section className="mx-auto max-w-5xl px-6 py-16">
         <Reveal>
-          <h2 className="mb-10 text-sm uppercase tracking-widest opacity-50">
+          <h2 className="mb-10 text-sm uppercase tracking-widest opacity-75">
             What we do
           </h2>
         </Reveal>
@@ -61,7 +80,7 @@ export default function Home() {
             <li key={item.n} className="hairline border-b">
               <Reveal delay={i * 0.06}>
                 <div className="grid gap-3 py-8 sm:grid-cols-[5rem_1fr_1.4fr] sm:items-baseline">
-                  <span className="text-sm opacity-40">{item.n}</span>
+                  <span className="text-sm opacity-75">{item.n}</span>
                   <h3 className="text-2xl font-medium tracking-tight">
                     {item.title}
                   </h3>
@@ -91,9 +110,12 @@ export default function Home() {
         <div className="grid gap-14 lg:grid-cols-3 lg:gap-8">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.08} className={offsets[i]}>
-              <ProjectFrame project={p} priority={i === 0} />
+              <ProjectFrame
+                project={p}
+                sizes="(min-width: 1024px) 370px, calc(100vw - 48px)"
+              />
               <h3 className="mt-5 text-lg font-medium">{p.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed opacity-70">{p.did}</p>
+              <p className="mt-1 text-sm leading-relaxed opacity-75">{p.did}</p>
             </Reveal>
           ))}
         </div>
@@ -102,7 +124,7 @@ export default function Home() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-6 pb-8 pt-16">
         <Reveal>
-          <div className="rounded-3xl bg-green px-8 py-16 text-cream sm:px-16 sm:py-20">
+          <div className="on-dark rounded-3xl bg-green px-8 py-16 text-cream sm:px-16 sm:py-20">
             <h2 className="max-w-2xl text-[clamp(2rem,5vw,3.5rem)] font-medium leading-tight tracking-tight">
               Book your free consultation
               <span className="text-orange">.</span>

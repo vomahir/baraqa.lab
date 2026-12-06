@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "baraqa.lab is two friends who love web design and development, and who run online businesses of their own.",
-};
+    "baraqa.lab is two friends who love web design and development, and who run online businesses of their own. We help businesses and organisations establish their presence online.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -18,7 +20,7 @@ export default function AboutPage() {
 
       <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
-          <p className="text-sm uppercase tracking-widest opacity-50">
+          <p className="text-sm uppercase tracking-widest opacity-75">
             About baraqa.lab
           </p>
         </Reveal>

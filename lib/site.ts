@@ -1,5 +1,23 @@
 export const SITE_NAME = "baraqa.lab";
 
+export const SITE_DESCRIPTION =
+  "baraqa.lab is a two-person web design and development studio in Bangladesh, building websites for businesses and organisations in the UAE, UK and USA.";
+
+export const TAGLINE = "Websites for businesses of every kind.";
+
+/**
+ * Public site URL, used for canonical links, Open Graph, sitemap and JSON-LD.
+ * Set NEXT_PUBLIC_SITE_URL once the real domain is live. Until then it falls
+ * back to Vercel's production URL, then to a placeholder .vercel.app address
+ * that should be replaced with the real project URL.
+ */
+export const SITE_URL: string = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://baraqa-lab.vercel.app")
+).replace(/\/$/, "");
+
 export const EMAIL = "baraqalab@gmail.com";
 export const WHATSAPP_NUMBER = "+8801791307248";
 export const WHATSAPP_URL = "https://wa.me/8801791307248";

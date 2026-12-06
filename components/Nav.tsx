@@ -2,13 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "@/lib/site";
 
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header className="fixed inset-x-0 top-3 z-40 px-3 sm:top-4 sm:px-6">
@@ -27,7 +36,7 @@ export function Nav() {
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
                 className={`text-sm transition-opacity duration-300 hover:opacity-100 ${
-                  pathname === l.href ? "opacity-100" : "opacity-70"
+                  pathname === l.href ? "opacity-100" : "opacity-75"
                 }`}
               >
                 {l.label}

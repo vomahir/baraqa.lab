@@ -3,12 +3,14 @@ import { Button } from "@/components/Button";
 import { ProjectFrame } from "@/components/ProjectFrame";
 import { Reveal } from "@/components/Reveal";
 import { PROJECTS } from "@/lib/projects";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work",
   description:
-    "Websites we've designed and built for a fashion brand, a garment manufacturer and an NGO.",
-};
+    "Websites we've designed and built for a fashion brand, a garment manufacturer and an NGO: proof that good web design works for any kind of organisation.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
@@ -38,7 +40,7 @@ export default function WorkPage() {
               delay={0.1}
               className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}
             >
-              <p className="text-sm opacity-50">
+              <p className="text-sm opacity-75">
                 {String(i + 1).padStart(2, "0")} · {p.category}
               </p>
               <h2 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">

@@ -63,11 +63,11 @@ export function BookingSection() {
     <>
       {summary && (
         <p className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-          <span className="opacity-60">Your selection</span>
+          <span className="opacity-75">Your selection</span>
           <span className="font-medium">{summary}</span>
           <Link
             href="/services"
-            className="underline underline-offset-4 opacity-70 hover:opacity-100"
+            className="underline underline-offset-4 opacity-75 hover:opacity-100"
           >
             Change
           </Link>

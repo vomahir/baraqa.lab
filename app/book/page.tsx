@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingSection } from "@/components/BookingSection";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Book a free consultation",
   description:
-    "Book a free consultation with baraqa.lab to talk about your website.",
-};
+    "Book a free consultation with baraqa.lab to talk about a website for your business or organisation. It's free, and there's no obligation.",
+  path: "/book",
+});
 
 export default function BookPage() {
   return (

@@ -3,55 +3,84 @@
 import { animate } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
+import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 
-const COVER_S = 0.45;
-const REVEAL_S = 0.5;
+// Total budget: cover 0.3s + reveal 0.3s (+ a short wait for the route) < 0.8s.
+const COVER_S = 0.3;
+const REVEAL_S = 0.3;
+const ROUTE_WAIT_MS = 40;
+/** If the new route hasn't committed by now, clear the screen anyway. */
+const ROUTE_FAILSAFE_MS = 1200;
+/** Absolute watchdog from the click: nothing may stay covered longer than this. */
+const WATCHDOG_MS = 2500;
 
 const circle = (r: number, x: number, y: number) =>
   `circle(${r}px at ${x}px ${y}px)`;
 
 /**
- * Page transition: an orange dot grows from the clicked link until it fills
- * the screen, the route changes underneath, then the dot shrinks away.
- *
- * Instead of relying on App Router exit animations (which are unreliable),
- * internal link clicks are intercepted in the capture phase: we play the cover,
- * call router.push, and play the reveal when the pathname actually changes.
- * Any failure falls back to a timed reveal, so the screen can never stay covered.
+ * Page transition: an orange dot appears at the clicked link and leads a deep
+ * green circle that expands to fill the screen. The route changes underneath,
+ * then the green shrinks away. Internal link clicks are intercepted in the
+ * capture phase instead of relying on App Router exit animations, which are
+ * unreliable. Several independent timers make sure it can never stay covered.
  */
 export function TransitionProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const overlay = useRef<HTMLDivElement>(null);
+  const dot = useRef<HTMLDivElement>(null);
   const covered = useRef(false);
   const busy = useRef(false);
-  const failsafe = useRef<number | undefined>(undefined);
+  const timers = useRef<number[]>([]);
+  const anim = useRef<{ stop: () => void } | null>(null);
+
+  const clearTimers = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+  };
+
+  /** Hard reset: always safe to call. */
+  const reset = useCallback(() => {
+    clearTimers();
+    anim.current?.stop();
+    anim.current = null;
+    if (overlay.current) overlay.current.style.visibility = "hidden";
+    if (dot.current) dot.current.style.opacity = "0";
+    covered.current = false;
+    busy.current = false;
+  }, []);
 
   const reveal = useCallback(() => {
     const el = overlay.current;
+    const d = dot.current;
     if (!el || !covered.current) return;
-    window.clearTimeout(failsafe.current);
+    clearTimers();
     const w = window.innerWidth;
     const h = window.innerHeight;
     const r = Math.hypot(w, h);
-    animate(0, 1, {
+    if (d) {
+      d.style.left = `${w / 2}px`;
+      d.style.top = `${h / 2}px`;
+      d.style.opacity = "1";
+    }
+    anim.current = animate(0, 1, {
       duration: REVEAL_S,
-      ease: "easeOut",
+      ease: EASE_OUT,
       onUpdate: (t) => {
         el.style.clipPath = circle(r * (1 - t), w / 2, h / 2);
+        // The orange dot emerges as the green closes in, then fades out.
+        if (d) d.style.opacity = String(t < 0.8 ? Math.min(1, t * 4) : (1 - t) * 5);
       },
-      onComplete: () => {
-        el.style.visibility = "hidden";
-        covered.current = false;
-        busy.current = false;
-      },
+      onComplete: reset,
     });
-  }, []);
+    // Reveal itself is guarded too.
+    timers.current.push(window.setTimeout(reset, REVEAL_S * 1000 + 400));
+  }, [reset]);
 
-  // New route committed: shrink the dot to reveal it.
+  // New route committed: shrink the cover to reveal it.
   useEffect(() => {
     if (!covered.current) return;
-    const id = window.setTimeout(reveal, 80);
+    const id = window.setTimeout(reveal, ROUTE_WAIT_MS);
     return () => window.clearTimeout(id);
   }, [pathname, reveal]);
 
@@ -71,7 +100,8 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       const el = overlay.current;
-      if (!el) return;
+      const d = dot.current;
+      if (!el || !d) return;
       e.preventDefault();
       e.stopPropagation();
       busy.current = true;
@@ -84,25 +114,50 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         Math.max(y, window.innerHeight - y),
       );
 
+      // Watchdog: whatever happens, the screen is released.
+      timers.current.push(window.setTimeout(reset, WATCHDOG_MS));
+
+      d.style.left = `${x}px`;
+      d.style.top = `${y}px`;
+      d.style.opacity = "1";
       el.style.visibility = "visible";
       el.style.clipPath = circle(0, x, y);
-      animate(0, 1, {
+      anim.current = animate(0, 1, {
         duration: COVER_S,
-        ease: "easeIn",
+        ease: EASE_IN_OUT,
         onUpdate: (t) => {
           el.style.clipPath = circle(r * t, x, y);
+          // The orange dot leads, then gives way to the green.
+          d.style.opacity = String(Math.max(0, 1 - t * 1.6));
         },
         onComplete: () => {
           covered.current = true;
-          router.push(url.pathname + url.search + url.hash);
-          failsafe.current = window.setTimeout(reveal, 2500);
+          try {
+            router.push(url.pathname + url.search + url.hash);
+          } catch {
+            reset();
+            return;
+          }
+          timers.current.push(window.setTimeout(reveal, ROUTE_FAILSAFE_MS));
         },
       });
     };
 
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
-  }, [router, reveal]);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      reset();
+    };
+  }, [router, reveal, reset]);
+
+  // Returning to a backgrounded tab: never resume stuck.
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState === "visible" && covered.current) reveal();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [reveal]);
 
   return (
     <>
@@ -110,8 +165,13 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       <div
         ref={overlay}
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-[90] bg-orange"
+        className="pointer-events-none fixed inset-0 z-[90] bg-green"
         style={{ visibility: "hidden", clipPath: "circle(0px at 50% 50%)" }}
+      />
+      <div
+        ref={dot}
+        aria-hidden
+        className="pointer-events-none fixed z-[91] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange opacity-0"
       />
     </>
   );

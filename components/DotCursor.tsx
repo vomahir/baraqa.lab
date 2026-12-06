@@ -36,6 +36,7 @@ export function DotCursor() {
     };
 
     const onMove = (e: MouseEvent) => {
+      if (started) el.style.opacity = "1";
       tx = e.clientX;
       ty = e.clientY;
       if (!started) {
@@ -51,6 +52,10 @@ export function DotCursor() {
       dot.style.transform = hit ? "translate(-50%, -50%) scale(3.4)" : "translate(-50%, -50%) scale(1)";
       dot.style.opacity = hit ? "0.35" : "1";
     };
+    // Keyboard use: get out of the way so focus is never obscured.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Tab") el.style.opacity = "0";
+    };
     const onLeave = () => {
       el.style.opacity = "0";
     };
@@ -59,12 +64,14 @@ export function DotCursor() {
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("keydown", onKey);
     document.addEventListener("mouseover", onOver, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     document.documentElement.addEventListener("mouseenter", onEnter);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("keydown", onKey);
       document.removeEventListener("mouseover", onOver);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       document.documentElement.removeEventListener("mouseenter", onEnter);

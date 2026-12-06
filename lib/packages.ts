@@ -74,7 +74,13 @@ export function isTierId(v: string | null | undefined): v is TierId {
 export function parseAddons(raw: string | null | undefined): AddonId[] {
   if (!raw) return [];
   const known = new Set<string>(ADDONS.map((a) => a.id));
-  return raw.split(",").filter((s): s is AddonId => known.has(s));
+  // Ignore unknown ids and duplicates; a malformed query just yields fewer items.
+  const ids = raw
+    .slice(0, 300)
+    .split(",")
+    .map((x) => x.trim())
+    .filter((x): x is AddonId => known.has(x));
+  return Array.from(new Set(ids));
 }
 
 /** Query string carrying the selection to /book. Empty when nothing chosen. */
