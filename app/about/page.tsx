@@ -20,7 +20,7 @@ export default function AboutPage() {
 
       <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
-          <p className="text-sm uppercase tracking-widest opacity-75">
+          <p className="text-sm uppercase tracking-widest opacity-80">
             About baraqa.lab
           </p>
         </Reveal>

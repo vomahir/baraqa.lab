@@ -8,14 +8,14 @@ export function Footer() {
       <div className="mx-auto grid max-w-5xl gap-10 px-6 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-75">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-80">
             A two-person web design and development studio in Bangladesh,
             working with clients in the UAE, UK and USA.
           </p>
         </div>
 
         <div className="text-sm">
-          <h2 className="mb-3 text-xs uppercase tracking-widest opacity-75">
+          <h2 className="mb-3 text-xs uppercase tracking-widest opacity-80">
             Contact
           </h2>
           <ul>
@@ -38,7 +38,7 @@ export function Footer() {
         </div>
 
         <div className="text-sm">
-          <h2 className="mb-3 text-xs uppercase tracking-widest opacity-75">
+          <h2 className="mb-3 text-xs uppercase tracking-widest opacity-80">
             Pages
           </h2>
           <ul>
@@ -57,7 +57,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="hairline mx-auto max-w-5xl border-t px-6 py-5 text-xs opacity-75">
+      <div className="hairline mx-auto max-w-5xl border-t px-6 py-5 text-xs opacity-80">
         © baraqa.lab
       </div>
     </footer>

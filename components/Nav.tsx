@@ -41,7 +41,7 @@ export function Nav() {
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
                 className={`hit text-sm transition-opacity duration-300 hover:opacity-100 [--hit-x:12px] [--hit-y:13px] ${
-                  pathname === l.href ? "opacity-100" : "opacity-75"
+                  pathname === l.href ? "opacity-100" : "opacity-80"
                 }`}
               >
                 {l.label}

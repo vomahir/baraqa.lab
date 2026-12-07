@@ -71,7 +71,7 @@ export default function Home() {
       {/* What we do */}
       <section className="mx-auto max-w-5xl px-6 py-16">
         <Reveal>
-          <h2 className="mb-10 text-sm uppercase tracking-widest opacity-75">
+          <h2 className="mb-10 text-sm uppercase tracking-widest opacity-80">
             What we do
           </h2>
         </Reveal>
@@ -80,11 +80,11 @@ export default function Home() {
             <li key={item.n} className="hairline border-b">
               <Reveal delay={i * 0.06}>
                 <div className="grid gap-3 py-8 sm:grid-cols-[5rem_1fr_1.4fr] sm:items-baseline">
-                  <span className="text-sm opacity-75">{item.n}</span>
+                  <span className="text-sm opacity-80">{item.n}</span>
                   <h3 className="text-2xl font-medium tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="leading-relaxed opacity-75">{item.body}</p>
+                  <p className="leading-relaxed opacity-80">{item.body}</p>
                 </div>
               </Reveal>
             </li>
@@ -102,7 +102,7 @@ export default function Home() {
           </Reveal>
           <Link
             href="/work"
-            className="hit [--hit-x:12px] [--hit-y:14px] shrink-0 text-sm underline underline-offset-4 opacity-75 hover:opacity-100"
+            className="hit [--hit-x:12px] [--hit-y:14px] shrink-0 text-sm underline underline-offset-4 opacity-80 hover:opacity-100"
           >
             All projects
           </Link>
@@ -115,7 +115,7 @@ export default function Home() {
                 sizes="(min-width: 1024px) 370px, calc(100vw - 48px)"
               />
               <h3 className="mt-5 text-lg font-medium">{p.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed opacity-75">{p.did}</p>
+              <p className="mt-1 text-sm leading-relaxed opacity-80">{p.did}</p>
             </Reveal>
           ))}
         </div>

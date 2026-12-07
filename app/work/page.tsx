@@ -19,7 +19,7 @@ export default function WorkPage() {
         <h1 className="text-[clamp(2.4rem,7vw,5rem)] font-medium leading-none tracking-tight">
           Work<span className="text-orange">.</span>
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed opacity-75">
+        <p className="mt-6 max-w-xl text-lg leading-relaxed opacity-80">
           A shop, a manufacturer and an NGO: different businesses, different
           needs. Hover over a site to scroll through it.
         </p>
@@ -40,13 +40,13 @@ export default function WorkPage() {
               delay={0.1}
               className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}
             >
-              <p className="text-sm opacity-75">
+              <p className="text-sm opacity-80">
                 {String(i + 1).padStart(2, "0")} · {p.category}
               </p>
               <h2 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">
                 {p.title}
               </h2>
-              <p className="mt-4 max-w-sm leading-relaxed opacity-75">{p.did}</p>
+              <p className="mt-4 max-w-sm leading-relaxed opacity-80">{p.did}</p>
             </Reveal>
           </article>
         ))}

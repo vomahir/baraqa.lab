@@ -18,7 +18,7 @@ export default function BookPage() {
           Book your free consultation
           <span className="text-orange">.</span>
         </h1>
-        <p className="mt-6 leading-relaxed opacity-75">
+        <p className="mt-6 leading-relaxed opacity-80">
           It&apos;s free. On the call we&apos;ll hear about your business, talk
           through what you need, and suggest a sensible next step.
         </p>

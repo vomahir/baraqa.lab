@@ -27,7 +27,7 @@ function Placeholder({ label }: { label?: string }) {
       {label && (
         <>
           <span className="text-sm font-medium">{label}</span>
-          <span className="text-xs opacity-75">Screenshot coming soon</span>
+          <span className="text-xs opacity-80">Screenshot coming soon</span>
         </>
       )}
     </div>
@@ -166,7 +166,7 @@ export function ProjectFrame({
           <span className="h-2.5 w-2.5 rounded-full bg-green/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-green/20" />
         </div>
-        <div className="mx-auto w-full max-w-[60%] truncate rounded-md bg-cream px-3 py-1 text-center text-[11px] text-green/75">
+        <div className="mx-auto w-full max-w-[60%] truncate rounded-md bg-cream px-3 py-1 text-center text-[11px] text-green/80">
           {project.title}
         </div>
         <div className="w-10" aria-hidden />

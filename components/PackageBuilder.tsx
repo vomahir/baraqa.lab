@@ -73,7 +73,7 @@ export function PackageBuilder() {
       <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-start">
         <div className="space-y-12">
           <fieldset>
-            <legend className="mb-1 text-sm uppercase tracking-widest opacity-75">
+            <legend className="mb-1 text-sm uppercase tracking-widest opacity-80">
               1 · Choose a starting point
             </legend>
             <ul className="hairline mt-4 border-t border-green/20">
@@ -93,7 +93,7 @@ export function PackageBuilder() {
                       <span className="block text-xl font-medium tracking-tight">
                         {t.name}
                       </span>
-                      <span className="mt-1 block max-w-md text-sm leading-relaxed opacity-75">
+                      <span className="mt-1 block max-w-md text-sm leading-relaxed opacity-80">
                         {t.blurb}
                       </span>
                     </span>
@@ -104,10 +104,10 @@ export function PackageBuilder() {
           </fieldset>
 
           <fieldset>
-            <legend className="mb-1 text-sm uppercase tracking-widest opacity-75">
+            <legend className="mb-1 text-sm uppercase tracking-widest opacity-80">
               2 · Add anything else
             </legend>
-            <p className="mt-2 text-sm opacity-75">
+            <p className="mt-2 text-sm opacity-80">
               Add-ons work with any starting point. Ticked items are included.
             </p>
             <ul className="mt-4 border-t border-green/20 sm:columns-2 sm:gap-x-10">
@@ -128,7 +128,7 @@ export function PackageBuilder() {
                       <Dot on={on} />
                       <span className="text-[15px]">{a.label}</span>
                       {included.includes(a.id) && on && (
-                        <span className="ml-auto text-xs opacity-75">
+                        <span className="ml-auto text-xs opacity-80">
                           in {current?.name}
                         </span>
                       )}
@@ -147,21 +147,21 @@ export function PackageBuilder() {
           aria-live="polite"
           className="glass rounded-3xl p-6 shadow-[0_20px_50px_-24px_rgba(30,59,50,0.4)] sm:p-7 lg:sticky lg:top-28"
         >
-          <p className="text-xs uppercase tracking-widest opacity-75">
+          <p className="text-xs uppercase tracking-widest opacity-80">
             Your package
           </p>
           <h3 className="mt-3 text-3xl font-medium tracking-tight">
             {current ? current.name : "Not chosen yet"}
             <span className="text-orange">.</span>
           </h3>
-          <p className="mt-2 text-sm leading-relaxed opacity-75">
+          <p className="mt-2 text-sm leading-relaxed opacity-80">
             {current
               ? current.blurb
               : "Pick a starting point, then add what you need."}
           </p>
 
           <div className="hairline mt-6 border-t pt-5">
-            <p className="mb-3 text-xs uppercase tracking-widest opacity-75">
+            <p className="mb-3 text-xs uppercase tracking-widest opacity-80">
               {chosen.length ? "Includes" : "Add-ons"}
             </p>
             {chosen.length ? (
@@ -175,14 +175,14 @@ export function PackageBuilder() {
                     <span>
                       {a.label}
                       {current && !included.includes(a.id) && (
-                        <span className="ml-2 text-xs opacity-75">added</span>
+                        <span className="ml-2 text-xs opacity-80">added</span>
                       )}
                     </span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm opacity-75">None selected.</p>
+              <p className="text-sm opacity-80">None selected.</p>
             )}
           </div>
 
@@ -209,7 +209,7 @@ export function PackageBuilder() {
                 Email
               </a>
             </div>
-            <p className="text-center text-xs leading-relaxed opacity-75">
+            <p className="text-center text-xs leading-relaxed opacity-80">
               {summary
                 ? "Your selection travels with you to the booking page."
                 : "You can also book without choosing anything."}
@@ -231,7 +231,7 @@ export function PackageBuilder() {
             <span className="block truncate text-sm font-medium">
               {current ? current.name : "No starting point yet"}
             </span>
-            <span className="opacity-75">
+            <span className="opacity-80">
               {ticked.length} add-on{ticked.length === 1 ? "" : "s"}
             </span>
           </p>

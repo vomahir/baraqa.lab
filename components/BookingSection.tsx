@@ -63,11 +63,11 @@ export function BookingSection() {
     <>
       {summary && (
         <p className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-          <span className="opacity-75">Your selection</span>
+          <span className="opacity-80">Your selection</span>
           <span className="font-medium">{summary}</span>
           <Link
             href="/services"
-            className="hit [--hit-x:10px] [--hit-y:12px] underline underline-offset-4 opacity-75 hover:opacity-100"
+            className="hit [--hit-x:10px] [--hit-y:12px] underline underline-offset-4 opacity-80 hover:opacity-100"
           >
             Change
           </Link>
@@ -83,7 +83,7 @@ export function BookingSection() {
             <CalEmbed notes={notes} />
           </div>
           <div className="hairline mt-12 flex flex-col gap-5 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm opacity-75">
+            <p className="text-sm opacity-80">
               Prefer to message us instead? We&apos;ll pick it up from there.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -102,7 +102,7 @@ export function BookingSection() {
             Booking calendar coming soon
             <span className="text-orange">.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-md leading-relaxed opacity-75">
+          <p className="mx-auto mt-4 max-w-md leading-relaxed opacity-80">
             Our online calendar isn&apos;t live yet. Message us and we&apos;ll
             find a time that suits you.
           </p>
