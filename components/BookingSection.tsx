@@ -67,7 +67,7 @@ export function BookingSection() {
           <span className="font-medium">{summary}</span>
           <Link
             href="/services"
-            className="underline underline-offset-4 opacity-75 hover:opacity-100"
+            className="hit [--hit-x:10px] [--hit-y:12px] underline underline-offset-4 opacity-75 hover:opacity-100"
           >
             Change
           </Link>

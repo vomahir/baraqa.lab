@@ -18,9 +18,9 @@ export function Footer() {
           <h2 className="mb-3 text-xs uppercase tracking-widest opacity-75">
             Contact
           </h2>
-          <ul className="space-y-2">
+          <ul>
             <li>
-              <a href={`mailto:${EMAIL}`} className="hover:underline underline-offset-4">
+              <a href={`mailto:${EMAIL}`} className="block py-2.5 hover:underline underline-offset-4">
                 {EMAIL}
               </a>
             </li>
@@ -29,7 +29,7 @@ export function Footer() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline underline-offset-4"
+                className="block py-2.5 hover:underline underline-offset-4"
               >
                 WhatsApp {WHATSAPP_NUMBER}
               </a>
@@ -41,16 +41,16 @@ export function Footer() {
           <h2 className="mb-3 text-xs uppercase tracking-widest opacity-75">
             Pages
           </h2>
-          <ul className="space-y-2">
+          <ul>
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:underline underline-offset-4">
+                <Link href={l.href} className="block py-2.5 hover:underline underline-offset-4">
                   {l.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/book" className="hover:underline underline-offset-4">
+              <Link href="/book" className="block py-2.5 hover:underline underline-offset-4">
                 Book free consultation
               </Link>
             </li>

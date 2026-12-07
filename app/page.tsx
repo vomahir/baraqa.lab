@@ -48,14 +48,14 @@ export default function Home() {
       />
       {/* Hero */}
       <section className="mx-auto max-w-5xl px-6 pb-20 pt-36 sm:pt-44">
-        <p className="mb-6 text-sm opacity-75">
+        <p className="mb-6 text-sm opacity-80">
           Web design and development studio · Bangladesh
         </p>
         <h1 className="text-[clamp(2.6rem,9vw,6.75rem)] font-medium leading-[0.98] tracking-tight">
           Websites for businesses of every kind
           <span className="text-orange">.</span>
         </h1>
-        <p className="mt-8 max-w-xl text-lg leading-relaxed opacity-75">
+        <p className="mt-8 max-w-xl text-lg leading-relaxed opacity-80">
           We&apos;re two people who design and build websites for businesses and
           organisations, mainly in the UAE, UK and USA. Shops, makers, charities,
           services: if you need to be found online, we can help.
@@ -102,7 +102,7 @@ export default function Home() {
           </Reveal>
           <Link
             href="/work"
-            className="shrink-0 text-sm underline underline-offset-4 opacity-75 hover:opacity-100"
+            className="hit [--hit-x:12px] [--hit-y:14px] shrink-0 text-sm underline underline-offset-4 opacity-75 hover:opacity-100"
           >
             All projects
           </Link>
@@ -139,7 +139,7 @@ export default function Home() {
               </Button>
               <Link
                 href="/services"
-                className="inline-flex items-center px-2 py-3 text-sm underline underline-offset-4 opacity-80 hover:opacity-100"
+                className="hit [--hit-x:6px] [--hit-y:2px] inline-flex items-center px-2 py-3 text-sm underline underline-offset-4 opacity-80 hover:opacity-100"
               >
                 Build your package first
               </Link>

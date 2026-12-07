@@ -25,7 +25,12 @@ export function Nav() {
         aria-label="Main"
         className="glass mx-auto flex max-w-5xl items-center justify-between rounded-full py-2 pl-5 pr-2 shadow-[0_8px_30px_-12px_rgba(30,59,50,0.25)]"
       >
-        <Link href="/" aria-label="baraqa.lab home" onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          aria-label="baraqa.lab home"
+          onClick={() => setOpen(false)}
+          className="hit [--hit-x:10px] [--hit-y:10px]"
+        >
           <Logo />
         </Link>
 
@@ -35,7 +40,7 @@ export function Nav() {
               <Link
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
-                className={`text-sm transition-opacity duration-300 hover:opacity-100 ${
+                className={`hit text-sm transition-opacity duration-300 hover:opacity-100 [--hit-x:12px] [--hit-y:13px] ${
                   pathname === l.href ? "opacity-100" : "opacity-75"
                 }`}
               >
@@ -48,7 +53,7 @@ export function Nav() {
         <div className="flex items-center gap-1.5">
           <Link
             href="/book"
-            className="rounded-full bg-green px-4 py-2 text-sm font-medium text-cream transition-opacity duration-300 hover:opacity-85"
+            className="hit rounded-full bg-green px-4 py-2 text-sm font-medium text-cream transition-opacity duration-300 [--hit-x:3px] [--hit-y:4px] hover:opacity-85"
           >
             <span className="hidden sm:inline">Book free consultation</span>
             <span className="sm:hidden">Book a call</span>
@@ -59,7 +64,7 @@ export function Nav() {
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
-            className="flex h-9 w-9 items-center justify-center rounded-full md:hidden"
+            className="hit flex h-9 w-9 items-center justify-center rounded-full [--hit-x:3px] [--hit-y:4px] md:hidden"
           >
             <span className="relative block h-3 w-5">
               <span

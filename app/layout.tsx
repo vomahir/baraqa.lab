@@ -66,10 +66,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <IntroLoader />
           <DotCursor />
           <TransitionProvider>
-            {/* Soft colour behind the glass nav so the blur has something to work with. */}
+            {/* Soft sage wash behind the glass nav (tint defined in globals.css). */}
             <div
               aria-hidden
-              className="pointer-events-none fixed inset-x-0 top-0 z-30 h-28 bg-gradient-to-b from-sage/80 to-transparent"
+              className="nav-wash pointer-events-none fixed inset-x-0 top-0 z-30 h-28"
             />
             <Nav />
             <main id="main" tabIndex={-1} className="flex-1 outline-none">

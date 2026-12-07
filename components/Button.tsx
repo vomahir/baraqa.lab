@@ -3,7 +3,7 @@ import Link from "next/link";
 type Variant = "solid" | "outline" | "light";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-[opacity,background-color,color] duration-300 ease-out";
+  "hit [--hit-x:6px] [--hit-y:4px] inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-[opacity,background-color,color] duration-300 ease-out";
 
 const variants: Record<Variant, string> = {
   solid: "bg-green text-cream hover:opacity-85",

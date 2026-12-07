@@ -5,6 +5,10 @@
   --green: #1e3b32;
   --orange: #d9822b;
   --sage: #dfe4d8;
+
+  /* Page gradient tints (RGB triplets; alphas live in body::before below). */
+  --tint-sage: 120, 158, 134; /* pale sage, derived from #1E3B32 */
+  --tint-warm: 217, 130, 43; /* faint warm tint, from #D9822B */
 }
 
 @theme inline {
@@ -21,10 +25,77 @@ html {
 }
 
 body {
-  background: var(--cream);
+  /* No background here: the fixed gradient layers (body::before/::after) paint
+     behind the content, over html's cream. */
   color: var(--green);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * PAGE GRADIENT: one static layer, fixed to the viewport behind all content.
+ * (position: fixed, not background-attachment: fixed, which is unreliable on iOS Safari.)
+ * Cream base (html) + pale sage glow upper left + faint warm glow lower right.
+ * Edit positions in the "ellipse W H at X Y" parts and strengths in the alpha
+ * stops. Stops follow a smooth ease-out curve so there is no visible edge.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    /* sage, upper left */
+    radial-gradient(
+      ellipse 120% 95% at 0% 0%,
+      rgba(var(--tint-sage), 0.2) 0%,
+      rgba(var(--tint-sage), 0.175) 12%,
+      rgba(var(--tint-sage), 0.14) 25%,
+      rgba(var(--tint-sage), 0.1) 38%,
+      rgba(var(--tint-sage), 0.065) 52%,
+      rgba(var(--tint-sage), 0.035) 66%,
+      rgba(var(--tint-sage), 0.014) 80%,
+      rgba(var(--tint-sage), 0.004) 92%,
+      rgba(var(--tint-sage), 0) 100%
+    ),
+    /* warm, lower right */
+    radial-gradient(
+      ellipse 110% 90% at 100% 100%,
+      rgba(var(--tint-warm), 0.12) 0%,
+      rgba(var(--tint-warm), 0.105) 12%,
+      rgba(var(--tint-warm), 0.085) 25%,
+      rgba(var(--tint-warm), 0.06) 38%,
+      rgba(var(--tint-warm), 0.04) 52%,
+      rgba(var(--tint-warm), 0.02) 66%,
+      rgba(var(--tint-warm), 0.008) 80%,
+      rgba(var(--tint-warm), 0.002) 92%,
+      rgba(var(--tint-warm), 0) 100%
+    );
+}
+
+/* Very light static grain over the gradient so large screens never show banding. */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.23  0 0 0 0 0.2  1.1 0 0 0 -0.1'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+}
+
+/* Soft sage wash behind the floating nav (same tint as the page gradient). */
+.nav-wash {
+  background: linear-gradient(to bottom, rgba(var(--tint-sage), 0.2), rgba(var(--tint-sage), 0));
 }
 
 ::selection {
@@ -47,6 +118,23 @@ body {
   backdrop-filter: blur(14px) saturate(1.3);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   border: 1px solid rgba(30, 59, 50, 0.1);
+}
+
+/*
+ * Larger click tolerance without changing the look: an invisible ::after grows
+ * the hit area. Tune per element with --hit-x / --hit-y. Because the pseudo-element
+ * belongs to the element, hovering it also triggers the dot's hover-grow.
+ * Only for small targets: tall rows (package options, menu items) don't use it.
+ */
+@layer components {
+  .hit {
+    position: relative;
+  }
+  .hit::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--hit-y, 12px)) calc(-1 * var(--hit-x, 12px));
+  }
 }
 
 .hairline {

@@ -189,7 +189,7 @@ export function PackageBuilder() {
           <div className="mt-7 space-y-3">
             <Link
               href={`/book${query}`}
-              className="flex w-full items-center justify-center rounded-full bg-green px-6 py-3.5 text-sm font-medium text-cream transition-opacity duration-300 hover:opacity-85"
+              className="hit [--hit-x:4px] [--hit-y:3px] flex w-full items-center justify-center rounded-full bg-green px-6 py-3.5 text-sm font-medium text-cream transition-opacity duration-300 hover:opacity-85"
             >
               Book your free consultation
             </Link>
@@ -198,13 +198,13 @@ export function PackageBuilder() {
                 href={whatsappLink(waText)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center rounded-full border border-green/30 px-4 py-3 text-sm transition-colors duration-300 hover:bg-green hover:text-cream"
+                className="hit [--hit-x:4px] [--hit-y:3px] flex items-center justify-center rounded-full border border-green/30 px-4 py-3 text-sm transition-colors duration-300 hover:bg-green hover:text-cream"
               >
                 WhatsApp
               </a>
               <a
                 href={mailLink("Free consultation enquiry", mailBody)}
-                className="flex items-center justify-center rounded-full border border-green/30 px-4 py-3 text-sm transition-colors duration-300 hover:bg-green hover:text-cream"
+                className="hit [--hit-x:4px] [--hit-y:3px] flex items-center justify-center rounded-full border border-green/30 px-4 py-3 text-sm transition-colors duration-300 hover:bg-green hover:text-cream"
               >
                 Email
               </a>
@@ -237,7 +237,7 @@ export function PackageBuilder() {
           </p>
           <Link
             href={`/book${query}`}
-            className="shrink-0 rounded-full bg-green px-4 py-2.5 text-[13px] font-medium text-cream"
+            className="hit [--hit-x:6px] [--hit-y:6px] shrink-0 rounded-full bg-green px-4 py-2.5 text-[13px] font-medium text-cream"
           >
             Book your free consultation
           </Link>
