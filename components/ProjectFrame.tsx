@@ -12,8 +12,8 @@ const H = 779;
 const ratio = { aspectRatio: `${W} / ${H}` };
 
 /** Hover scroll speed in px/s: unhurried, so duration grows with the stack. */
-const HOVER_SPEED = 200;
-const TOUCH_SPEED = 45;
+const HOVER_SPEED = 280;
+const TOUCH_SPEED = 63;
 
 const clamp = (n: number, min: number, max: number) =>
   Math.min(max, Math.max(min, n));
@@ -142,7 +142,7 @@ export function ProjectFrame({
       const max = el.scrollHeight - el.clientHeight;
       stop();
       control.current = animate(el.scrollTop, max, {
-        duration: clamp(max / TOUCH_SPEED, 6, 14),
+        duration: clamp(max / TOUCH_SPEED, 4.5, 10),
         ease: EASE_IN_OUT,
         onUpdate: (v) => {
           el.scrollTop = v;

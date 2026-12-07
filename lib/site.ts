@@ -3,6 +3,13 @@ export const SITE_NAME = "baraqa.lab";
 export const SITE_DESCRIPTION =
   "baraqa.lab is a two-person web design and development studio in Bangladesh, building websites for businesses and organisations in the UAE, UK and USA.";
 
+/*
+ * SHARE IMAGE: drop your own 1200x630 images at
+ *   app/opengraph-image.png   (Open Graph: Facebook, WhatsApp, LinkedIn…)
+ *   app/twitter-image.png     (Twitter/X card)
+ * .jpg, .jpeg and .gif also work. No code changes needed; until the files exist
+ * no share image is emitted. See lib/metadata.ts.
+ */
 export const TAGLINE = "Websites for businesses of every kind.";
 
 /**

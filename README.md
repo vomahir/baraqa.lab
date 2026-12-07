@@ -1,3 +1,12 @@
+## Share image
+
+Put your own share images in `app/`, each **1200 × 630 px**:
+
+- `app/opengraph-image.png` (Open Graph)
+- `app/twitter-image.png` (Twitter/X card)
+
+`.jpg`, `.jpeg` and `.gif` also work. They are picked up automatically via Next's file convention, with no code changes. Until the files exist, no share image is emitted (the build still passes).
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
