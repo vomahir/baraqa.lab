@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/Button";
+import { GlowBox } from "@/components/GlowBox";
 import { ProjectFrame } from "@/components/ProjectFrame";
 import { Reveal } from "@/components/Reveal";
 import { PROJECTS } from "@/lib/projects";
@@ -124,7 +125,7 @@ export default function Home() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-6 pb-8 pt-16">
         <Reveal>
-          <div className="on-dark rounded-3xl bg-green px-8 py-16 text-cream sm:px-16 sm:py-20">
+          <GlowBox className="on-dark rounded-3xl bg-green px-8 py-16 text-cream sm:px-16 sm:py-20">
             <h2 className="max-w-2xl text-[clamp(2rem,5vw,3.5rem)] font-medium leading-tight tracking-tight">
               Book your free consultation
               <span className="text-orange">.</span>
@@ -144,7 +145,7 @@ export default function Home() {
                 Build your package first
               </Link>
             </div>
-          </div>
+          </GlowBox>
         </Reveal>
       </section>
     </>

@@ -141,6 +141,76 @@ body::after {
   border-color: rgba(30, 59, 50, 0.16);
 }
 
+/*
+ * CTA GLOW (dark green call-to-action box, see components/GlowBox.tsx).
+ * Glow colour is a lighter, slightly warmer green derived from #1E3B32, with a
+ * hint of #D9822B only in the centre stop. Tweak:
+ *   strength  -> the alpha values in the two radial-gradients (peak 0.30 idle, 0.34 pointer)
+ *   drift speed -> animation duration on .cta-glow-idle (52s per box-width)
+ *   pointer lag -> EASE in GlowBox.tsx (0.07 = gentle; higher = snappier)
+ *   pointer size -> width/height of .cta-glow-pointer (40rem)
+ * Contrast: peaks are capped so cream text stays above 4.5:1 everywhere.
+ */
+.cta-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.cta-glow-idle,
+.cta-glow-pointer {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+/* Strip twice the box width holding two identical glows exactly one box-width apart,
+   moved by exactly one box-width: a seamless, one-direction, constant-speed loop. */
+.cta-glow-idle {
+  top: -25%;
+  left: 0;
+  width: 200%;
+  height: 150%;
+  opacity: 1;
+  transition: opacity 0.8s ease-out;
+  background:
+    radial-gradient(ellipse 36% 50% at 25% 50%, rgba(104, 140, 100, 0.3) 0%, rgba(96, 134, 102, 0.24) 20%, rgba(88, 128, 104, 0.15) 45%, rgba(80, 122, 104, 0.06) 70%, rgba(80, 122, 104, 0) 100%),
+    radial-gradient(ellipse 36% 50% at 75% 50%, rgba(104, 140, 100, 0.3) 0%, rgba(96, 134, 102, 0.24) 20%, rgba(88, 128, 104, 0.15) 45%, rgba(80, 122, 104, 0.06) 70%, rgba(80, 122, 104, 0) 100%);
+  animation: cta-drift 52s linear infinite;
+}
+@keyframes cta-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.cta-glow-pointer {
+  top: 0;
+  left: 0;
+  width: 40rem;
+  height: 40rem;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+  background: radial-gradient(circle closest-side, rgba(110, 142, 98, 0.34) 0%, rgba(98, 136, 102, 0.27) 22%, rgba(88, 128, 104, 0.16) 48%, rgba(80, 122, 104, 0.06) 74%, rgba(80, 122, 104, 0) 100%);
+}
+.cta-glow-box[data-run="false"] .cta-glow-idle {
+  animation-play-state: paused;
+}
+.cta-glow-box[data-pointer="true"] .cta-glow-pointer {
+  opacity: 1;
+}
+.cta-glow-box[data-pointer="true"] .cta-glow-idle {
+  opacity: 0;
+  animation-play-state: paused;
+}
+/* Reduced motion: a static soft glow, no tracking, no drift. */
+@media (prefers-reduced-motion: reduce) {
+  .cta-glow-idle {
+    animation: none;
+    transform: translate3d(-22%, 0, 0);
+  }
+  .cta-glow-pointer {
+    display: none;
+  }
+}
+
 /* If scripts are slow, the loader still clears itself after 2.5s. */
 .intro-loader {
   animation: intro-failsafe 0.3s ease-out 2.5s forwards;
