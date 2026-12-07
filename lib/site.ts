@@ -34,7 +34,7 @@ export const WHATSAPP_URL = "https://wa.me/8801791307248";
  * e.g. "username/consultation" for https://cal.com/username/consultation.
  * Leave empty to show the "Booking calendar coming soon" panel on /book.
  */
-export const CAL_LINK: string = "";
+export const CAL_LINK: string = "baraqa-lab/consultation";
 
 export const NAV_LINKS = [
   { href: "/work", label: "Work" },
