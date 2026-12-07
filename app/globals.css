@@ -92,6 +92,28 @@ html[data-seen] .intro-loader {
   }
 }
 
+/*
+ * Native cursor hidden site-wide, only for fine pointers and only while the
+ * dot cursor is live (the cursor-hidden class is set by DotCursor on the first
+ * mouse move, and removed when the pointer leaves the window). Embeds, iframes
+ * and text fields keep the native cursor.
+ */
+@media (hover: hover) and (pointer: fine) {
+  html.cursor-hidden,
+  html.cursor-hidden * {
+    cursor: none !important;
+  }
+  html.cursor-hidden [data-native-cursor],
+  html.cursor-hidden [data-native-cursor] *,
+  html.cursor-hidden iframe,
+  html.cursor-hidden textarea,
+  html.cursor-hidden select,
+  html.cursor-hidden [contenteditable="true"],
+  html.cursor-hidden input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]) {
+    cursor: auto !important;
+  }
+}
+
 @media (pointer: coarse), (hover: none) {
   .dot-cursor {
     display: none;

@@ -5,121 +5,135 @@ import { useEffect, useRef } from "react";
 const INTERACTIVE = "a, button, [role='button'], input, select, textarea, label, summary";
 
 /**
- * Areas where the page can't see the mouse (iframes such as the Cal.com embed).
- * Mark any wrapper with data-native-cursor and the dot hides inside it,
- * leaving the native cursor in charge. Iframes are covered automatically.
+ * Areas where the page can't see the mouse (iframes such as the Cal.com embed)
+ * or where the native cursor must stay (text fields). Mark any wrapper with
+ * data-native-cursor and the dot hides inside it. Iframes are covered automatically.
  */
-const NATIVE = "[data-native-cursor], iframe";
+const NATIVE =
+  "[data-native-cursor], iframe, textarea, [contenteditable='true'], input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit'])";
+
+/** Added to <html> only while the dot is live; globals.css hides the native cursor with it. */
+const HIDE_NATIVE = "cursor-hidden";
 
 /**
- * A small orange dot that trails the pointer. Fine-pointer devices only;
- * the native cursor stays visible so nothing is lost for the visitor.
- * Everything is imperative (refs + rAF) so the page never re-renders on move.
+ * The orange dot cursor. Fine-pointer devices only.
+ *
+ * Position is written straight from the pointermove handler (no rAF loop,
+ * no easing, no transitions), so the dot sits exactly on the pointer. Two
+ * elements keep concerns apart: the outer one only ever changes its
+ * translate3d position; the inner one only scales (hover growth). Hover
+ * state is decided from the element currently under the pointer.
  */
 export function DotCursor() {
-  const outer = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLDivElement>(null);
+  const pos = useRef<HTMLDivElement>(null);
+  const dot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = outer.current;
-    const dot = inner.current;
-    if (!el || !dot) return;
+    const el = pos.current;
+    const inner = dot.current;
+    if (!el || !inner) return;
     if (!window.matchMedia("(pointer: fine) and (hover: hover)").matches) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ease = reduce ? 1 : 0.16;
-    let tx = 0;
-    let ty = 0;
-    let x = 0;
-    let y = 0;
-    let raf = 0;
-    let started = false;
+    const root = document.documentElement;
     let native = false; // pointer is over a native-cursor area
+    let visible = false;
+    let lastTarget: Element | null = null;
+    let grown = false;
 
-    const tick = () => {
-      x += (tx - x) * ease;
-      y += (ty - y) * ease;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      raf = requestAnimationFrame(tick);
+    // Show/hide is instant: no transition on the position element.
+    const show = () => {
+      visible = true;
+      el.style.visibility = "visible";
+      root.classList.add(HIDE_NATIVE);
+    };
+    const hide = () => {
+      visible = false;
+      el.style.visibility = "hidden";
+      root.classList.remove(HIDE_NATIVE);
     };
 
-    const onMove = (e: MouseEvent) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      if (native) return;
-      if (started) el.style.opacity = "1";
-      if (!started) {
-        started = true;
-        x = tx;
-        y = ty;
-        el.style.opacity = "1";
-        raf = requestAnimationFrame(tick);
-      }
+    const setGrown = (on: boolean) => {
+      if (on === grown) return;
+      grown = on;
+      inner.style.transform = on
+        ? "translate(-50%, -50%) scale(3.4)"
+        : "translate(-50%, -50%) scale(1)";
+      inner.style.opacity = on ? "0.35" : "1";
     };
-    const onOver = (e: MouseEvent) => {
-      const target = e.target as Element | null;
+
+    // Decide state from what is under the pointer right now.
+    const evaluate = (target: Element | null) => {
+      if (target === lastTarget) return;
+      lastTarget = target;
       if (target?.closest?.(NATIVE)) {
-        // Entering an iframe or embed: hide the dot, the native cursor takes over.
         native = true;
-        el.style.opacity = "0";
+        hide();
         return;
       }
-      if (native) {
-        // Back on the page: reappear exactly at the pointer, with no stale trail.
-        native = false;
-        tx = x = e.clientX;
-        ty = y = e.clientY;
-        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-        if (started) el.style.opacity = "1";
-      }
-      const hit = target?.closest?.(INTERACTIVE);
-      dot.style.transform = hit ? "translate(-50%, -50%) scale(3.4)" : "translate(-50%, -50%) scale(1)";
-      dot.style.opacity = hit ? "0.35" : "1";
-    };
-    // Keyboard use: get out of the way so focus is never obscured.
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Tab") el.style.opacity = "0";
-    };
-    const onLeave = () => {
-      el.style.opacity = "0";
-    };
-    const onEnter = () => {
-      if (started && !native) el.style.opacity = "1";
-    };
-    // Pointer left the window (including from inside an iframe): no frozen dot.
-    const onOut = (e: MouseEvent) => {
-      if (!e.relatedTarget) el.style.opacity = "0";
+      const wasNative = native;
+      native = false;
+      if (wasNative && !visible) show();
+      setGrown(!!target?.closest?.(INTERACTIVE));
     };
 
-    window.addEventListener("mousemove", onMove, { passive: true });
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      // Exact pointer position, written immediately.
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      evaluate(e.target as Element | null);
+      if (!native && !visible) show();
+    };
+
+    // Entering an iframe/embed produces no pointermove in the page, so react
+    // to pointerover on the element as well. Instant, no delay.
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      evaluate(e.target as Element | null);
+      if (!native && !visible) show();
+    };
+
+    // Keyboard use: get out of the way so focus is never obscured.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Tab" && visible) hide();
+    };
+    // Pointer left the window (including from inside an iframe): native cursor returns.
+    const onLeave = () => {
+      lastTarget = null;
+      if (visible) hide();
+    };
+    const onOut = (e: PointerEvent) => {
+      if (!e.relatedTarget) onLeave();
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", onOver, { passive: true });
+    document.addEventListener("pointerout", onOut, { passive: true });
     window.addEventListener("keydown", onKey);
-    document.addEventListener("mouseover", onOver, { passive: true });
-    document.addEventListener("mouseout", onOut, { passive: true });
     window.addEventListener("blur", onLeave);
-    document.documentElement.addEventListener("mouseleave", onLeave);
-    document.documentElement.addEventListener("mouseenter", onEnter);
+    root.addEventListener("pointerleave", onLeave);
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", onMove);
+      root.classList.remove(HIDE_NATIVE);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerover", onOver);
+      document.removeEventListener("pointerout", onOut);
       window.removeEventListener("keydown", onKey);
-      document.removeEventListener("mouseover", onOver);
-      document.removeEventListener("mouseout", onOut);
       window.removeEventListener("blur", onLeave);
-      document.documentElement.removeEventListener("mouseleave", onLeave);
-      document.documentElement.removeEventListener("mouseenter", onEnter);
+      root.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
   return (
     <div
-      ref={outer}
+      ref={pos}
       aria-hidden
-      className="dot-cursor pointer-events-none fixed left-0 top-0 z-[100] opacity-0 transition-opacity duration-300"
+      className="dot-cursor pointer-events-none fixed left-0 top-0 z-[100]"
+      style={{ visibility: "hidden", willChange: "transform" }}
     >
       <div
-        ref={inner}
-        className="h-2.5 w-2.5 rounded-full bg-orange transition-[transform,opacity] duration-300 ease-out"
-        style={{ transform: "translate(-50%, -50%)" }}
+        ref={dot}
+        className="pointer-events-none h-2.5 w-2.5 rounded-full bg-orange transition-[transform,opacity] duration-[180ms] ease-out"
+        style={{ transform: "translate(-50%, -50%)", willChange: "transform" }}
       />
     </div>
   );
