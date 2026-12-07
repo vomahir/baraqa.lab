@@ -5,6 +5,13 @@ import { useEffect, useRef } from "react";
 const INTERACTIVE = "a, button, [role='button'], input, select, textarea, label, summary";
 
 /**
+ * Areas where the page can't see the mouse (iframes such as the Cal.com embed).
+ * Mark any wrapper with data-native-cursor and the dot hides inside it,
+ * leaving the native cursor in charge. Iframes are covered automatically.
+ */
+const NATIVE = "[data-native-cursor], iframe";
+
+/**
  * A small orange dot that trails the pointer. Fine-pointer devices only;
  * the native cursor stays visible so nothing is lost for the visitor.
  * Everything is imperative (refs + rAF) so the page never re-renders on move.
@@ -27,6 +34,7 @@ export function DotCursor() {
     let y = 0;
     let raf = 0;
     let started = false;
+    let native = false; // pointer is over a native-cursor area
 
     const tick = () => {
       x += (tx - x) * ease;
@@ -36,9 +44,10 @@ export function DotCursor() {
     };
 
     const onMove = (e: MouseEvent) => {
-      if (started) el.style.opacity = "1";
       tx = e.clientX;
       ty = e.clientY;
+      if (native) return;
+      if (started) el.style.opacity = "1";
       if (!started) {
         started = true;
         x = tx;
@@ -48,7 +57,22 @@ export function DotCursor() {
       }
     };
     const onOver = (e: MouseEvent) => {
-      const hit = (e.target as Element | null)?.closest?.(INTERACTIVE);
+      const target = e.target as Element | null;
+      if (target?.closest?.(NATIVE)) {
+        // Entering an iframe or embed: hide the dot, the native cursor takes over.
+        native = true;
+        el.style.opacity = "0";
+        return;
+      }
+      if (native) {
+        // Back on the page: reappear exactly at the pointer, with no stale trail.
+        native = false;
+        tx = x = e.clientX;
+        ty = y = e.clientY;
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        if (started) el.style.opacity = "1";
+      }
+      const hit = target?.closest?.(INTERACTIVE);
       dot.style.transform = hit ? "translate(-50%, -50%) scale(3.4)" : "translate(-50%, -50%) scale(1)";
       dot.style.opacity = hit ? "0.35" : "1";
     };
@@ -60,12 +84,18 @@ export function DotCursor() {
       el.style.opacity = "0";
     };
     const onEnter = () => {
-      if (started) el.style.opacity = "1";
+      if (started && !native) el.style.opacity = "1";
+    };
+    // Pointer left the window (including from inside an iframe): no frozen dot.
+    const onOut = (e: MouseEvent) => {
+      if (!e.relatedTarget) el.style.opacity = "0";
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("keydown", onKey);
     document.addEventListener("mouseover", onOver, { passive: true });
+    document.addEventListener("mouseout", onOut, { passive: true });
+    window.addEventListener("blur", onLeave);
     document.documentElement.addEventListener("mouseleave", onLeave);
     document.documentElement.addEventListener("mouseenter", onEnter);
     return () => {
@@ -73,6 +103,8 @@ export function DotCursor() {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseout", onOut);
+      window.removeEventListener("blur", onLeave);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       document.documentElement.removeEventListener("mouseenter", onEnter);
     };

@@ -76,7 +76,10 @@ export function BookingSection() {
 
       {CAL_LINK ? (
         <>
-          <div className="rounded-2xl border border-green/15 bg-white p-2 sm:p-4">
+          <div
+            data-native-cursor
+            className="overflow-hidden rounded-2xl border border-green/15 bg-white"
+          >
             <CalEmbed notes={notes} />
           </div>
           <div className="hairline mt-12 flex flex-col gap-5 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
